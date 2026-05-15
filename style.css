@@ -1,0 +1,320 @@
+/* UNIVERSAL */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+/* LOADER */
+#loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #003366; display: none; justify-content: center; align-items: center; z-index: 9999; }
+.spinner { width: 50px; height: 50px; border: 5px solid rgba(255,255,255,0.1); border-top: 5px solid #FFD700; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* NAVBAR */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 0 8%; background: #003366; height: 70px; position: fixed; top: 0; width: 100%; z-index: 1000; }
+.logo { font-size: 1.5rem; font-weight: 800; color: white; text-decoration: none; }
+.logo span { color: #FFD700; }
+.nav-links { display: flex; list-style: none; gap: 20px; }
+.nav-links a { color: white; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; font-weight: 700; }
+
+/* HERO */
+.hero { height: 100vh; background: linear-gradient(rgba(0,40,80,0.7), rgba(0,40,80,0.7)), url('https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=1600') center/cover; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white; }
+.hero h1 { font-size: 4rem; margin-bottom: 10px; }
+.hero p { margin-bottom: 50px; opacity: 0.8; }
+
+/* AUTH SECTIONS */
+.auth-section { display: none; height: 100vh; background: #001f3f; align-items: center; justify-content: center; padding-top: 70px; }
+.auth-container { background: rgba(255,255,255,0.05); backdrop-filter: blur(15px); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); width: 400px; color: white; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.step-indicator { font-size: 0.7rem; text-transform: uppercase; color: #FFD700; margin-bottom: 10px; font-weight: 800; letter-spacing: 2px; }
+.booking-form { display: flex; flex-direction: column; gap: 15px; margin: 20px 0; }
+.booking-form input, .booking-form select { padding: 12px; border-radius: 8px; border: none; }
+.btn-submit { background: #FFD700; color: #003366; padding: 14px; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+.btn-submit:hover { background: #fff; transform: scale(1.03); }
+.switch-text { font-size: 0.85rem; margin-top: 15px; opacity: 0.7; }
+.switch-text a { color: #FFD700; text-decoration: none; font-weight: bold; }
+
+/* DASHBOARD DESIGN */
+.dashboard-header { text-align: center; padding: 120px 20px 40px; }
+.destination-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 8% 100px; }
+.dest-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: 0.4s; }
+.dest-card:hover { transform: translateY(-10px); }
+.dest-img { height: 200px; background-size: cover; background-position: center; position: relative; }
+.price-tag { position: absolute; top: 15px; right: 15px; background: #FFD700; padding: 5px 15px; border-radius: 50px; font-weight: 800; font-size: 0.8rem; }
+.dest-info { padding: 25px; }
+.dest-info h3 { margin-bottom: 10px; color: #003366; }
+.dest-info p { font-size: 0.9rem; color: #666; margin-bottom: 20px; }
+.btn-select { width: 100%; padding: 12px; border: 2px solid #003366; background: transparent; border-radius: 10px; font-weight: 700; color: #003366; cursor: pointer; transition: 0.3s; }
+.btn-select:hover { background: #003366; color: white; }
+
+/* BTN HERO */
+.btn-hero { display: flex; align-items: center; gap: 10px; background: #FFD700; color: #003366; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 800; transition: 0.3s; }
+.btn-hero:hover { background: #fff; transform: translateY(-3px); }
+.airplane-icon { transition: 0.5s; }
+.btn-hero:hover .airplane-icon { transform: translateX(50px) translateY(-30px); opacity: 0; }
+
+/* --- CUSTOM MODAL STYLING --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+    backdrop-filter: blur(8px);
+}
+
+.modal-box {
+    background: #002855;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    animation: modalSlideUp 0.4s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-icon {
+    font-size: 4rem;
+    color: #FFD700;
+    margin-bottom: 20px;
+}
+
+.modal-box h2 {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+.modal-box p {
+    opacity: 0.8;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* --- ADMIN TABLE STYLING --- */
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Creates the "row" look */
+    color: white;
+}
+
+.admin-table thead th {
+    padding: 15px;
+    text-align: left;
+    color: #FFD700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.admin-table tbody tr {
+    background: rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-table td {
+    padding: 20px 15px;
+}
+
+.admin-table td:first-child { border-radius: 15px 0 0 15px; }
+.admin-table td:last-child { border-radius: 0 15px 15px 0; }
+
+/* STATUS PILLS */
+.status-pill {
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.status-pill.confirmed { background: #28a745; color: white; }
+.status-pill.pending { background: #FFD700; color: #003366; }
+
+/* ACTION BUTTONS */
+.action-btns { display: flex; gap: 10px; }
+.btn-edit, .btn-delete {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.btn-edit { background: rgba(40, 167, 69, 0.2); color: #28a745; border: 1px solid #28a745; }
+.btn-edit:hover { background: #28a745; color: white; }
+
+.btn-delete { background: rgba(220, 53, 69, 0.2); color: #dc3545; border: 1px solid #dc3545; }
+.btn-delete:hover { background: #dc3545; color: white; }
+
+/* MODAL BOX SPECIAL FOR DELETION */
+.delete-confirm {
+    border: 1px solid rgba(220, 53, 69, 0.4); /* Red tint border */
+}
+
+.btn-cancel {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-cancel:hover { background: rgba(255,255,255,0.2); }
+
+.btn-confirm-delete {
+    background: #dc3545;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+.btn-confirm-delete:hover { background: #b02a37; transform: scale(1.05); }
+
+/* TOAST NOTIFICATION */
+.toast-notification {
+    background: #FFD700;
+    color: #003366;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    animation: fadeIn 0.5s ease;
+}
+
+/* RESET BUTTON STYLES FOR ADMIN ACTIONS */
+.btn-delete {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.toast-notification {
+    background: #FFD700;
+    color: #003366;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: slideInRight 0.5s ease;
+    transition: 0.5s ease; /* Critical for the fade-out */
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* --- USER BOOKING LIST --- */
+.user-booking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid #FFD700;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.booking-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.booking-details strong {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.booking-details span {
+    font-size: 0.85rem;
+    opacity: 0.6;
+}
+
+.booking-status {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.price-label {
+    font-weight: 700;
+    color: #FFD700;
+}
+
+.status-badge {
+    background: #28a745;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Shared Pill Styling for Status and Actions */
+.status-pill, .btn-cancel-pill {
+    padding: 6px 16px;
+    border-radius: 20px; /* Rounded pill shape */
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+    text-align: center;
+    min-width: 100px;
+    border: none;
+}
+
+/* Confirmed Status (Green) */
+.confirmed {
+    background-color: #28a745;
+    color: white;
+}
+
+/* Cancel Action Button (Red) */
+.btn-cancel-pill {
+    background-color: #dc3545; /* Solid Red Box */
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+    text-decoration: none;
+}
+
+.btn-cancel-pill:hover {
+    background-color: #c82333; /* Darker red on hover */
+    transform: scale(1.05);
+}
+
+.btn-cancel-pill:active {
+    transform: scale(0.95);
+}
